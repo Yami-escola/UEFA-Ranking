@@ -4,13 +4,20 @@ import Formulario from './Formulario';
 
 function App() {
   const [equipas, setEquipas] = useState([]);
-    const [pesquisa, setPesquisa] = useState('');
+  const [pesquisa, setPesquisa] = useState('');
   const [filtroPais, setFiltroPais] = useState('Todos');
+  const [loading, setLoading] = useState(true);
+  const [erro, setErro] = useState('');
 
   useEffect(() => {
     fetch('http://localhost:3000/api/equipas')
-      .then((res) => res.json())
-      .then((data) => setEquipas(data));
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then((data) => setEquipas(data))
+      .catch(() => setErro('Não foi possível carregar as equipas.'))
+      .finally(() => setLoading(false));
   }, []);
 
   // Feature A: Adicionar à lista
@@ -29,7 +36,7 @@ function App() {
       setEquipas(equipas.filter(e => e.id !== id));
     } else if (res.status === 404) {
       alert('Erro 404: Esta equipa já foi apagada.');
-      setEquipas(equipas.filter(e => e.id !== id)); 
+      setEquipas(equipas.filter(e => e.id !== id));
     }
   }
 
@@ -43,15 +50,15 @@ function App() {
   return (
     <div style={{ maxWidth: '600px', margin: 'auto' }}>
       <h1>UEFA Ranking</h1>
-      
+
       <Formulario onAdd={handleAdd} />
 
       <h3>Explorar</h3>
-      <input 
-        type="text" 
-        placeholder="Pesquisar por nome..." 
-        value={pesquisa} 
-        onChange={e => setPesquisa(e.target.value)} 
+      <input
+        type="text"
+        placeholder="Pesquisar por nome..."
+        value={pesquisa}
+        onChange={e => setPesquisa(e.target.value)}
       />
       <select value={filtroPais} onChange={e => setFiltroPais(e.target.value)}>
         <option value="Todos">Todos</option>
@@ -62,6 +69,8 @@ function App() {
       </select>
 
       <p>A mostrar {filtradas.length} de {equipas.length}</p>
+      {loading && <p>A carregar...</p>}
+      {erro && <p style={{ color: 'red' }}>{erro}</p>}
 
       {filtradas.map((equipa) => (
         <Item key={equipa.id} equipa={equipa} onDelete={handleDelete} />
