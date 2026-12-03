@@ -1,0 +1,40 @@
+body {
+  background: #eef2fb;
+  color: #0b1d51;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  background: #0b1d51;
+  color: white;
+  text-align: center;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+input,
+select {
+  padding: 8px;
+  margin: 4px;
+  border: 1px solid #9aa8d0;
+  border-radius: 6px;
+}
+
+button {
+  background: #1746c9;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  margin: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0b1d51;
+}
+
+button:disabled {
+  background: #9aa8d0;
+  cursor: default;
+}
