@@ -2,61 +2,84 @@
 
 Projeto final de Redes de Comunicação (Módulo 5), turma TGPSIU.
 
+App com um server Express e um client React para consultar e gerir equipas de futebol europeias.
+
 ## 1. Tema, nomes e features
 
-**Tema:** uma coleção de equipas de futebol europeias, com o nome, o país, os títulos e a posição no ranking da UEFA.
+**Tema:** equipas de futebol europeias (nome, país, títulos e posição no ranking da UEFA).
 
-**Grupo:** Yami [apelido] e Evaldo Merik.
+**Grupo:** Yami Malonda e Evaldo Merik.
 
-- **Yami:** [o que a Yami fez de facto: server, `equipas.json`, POST, DELETE, formulário...]
-- **Evaldo:** [o que tu fizeste de facto: pesquisa, filtro por país, ...]
+| Feature | O que faz | Quem fez (commits) |
+|---|---|---|
+| A: Acrescentar | Formulário e `POST` | Yami. Evaldo corrigiu a validação dos títulos |
+| B: Explorar e apagar | Pesquisa, filtro por país e `DELETE` | Yami (versão final). Evaldo fez a primeira versão da pesquisa e do filtro |
+| C: Estatísticas e ordenação | Total, equipas por país, média de títulos e ordenação | Evaldo |
 
-**Uso de IA** (uma linha por aluno):
-- Evaldo: Usei IA para [escreve a verdade].
-- Yami: Usei IA para [a Yami escreve].
-
-## 2. Como pôr a app a correr (a partir de um clone)
+## 2. Como pôr a app a correr
 
 ```
 git clone https://github.com/Yami-escola/UEFA-Ranking.git
 cd UEFA-Ranking
-cd backend
-npm install
-cd ../client
-npm install
 ```
 
-Depois, em dois terminais:
+Terminal 1 (server, em http://localhost:3000):
 
-1. Na pasta `backend`: `node server.js` (fica em http://localhost:3000)
-2. Na pasta `client`: `npm run dev` (fica em http://localhost:5173)
+```
+cd backend
+npm install
+node server.js
+```
+
+Terminal 2 (client, em http://localhost:5173):
+
+```
+cd client
+npm install
+npm run dev
+```
 
 Abrir http://localhost:5173 no browser.
 
 ## 3. API
 
-**Uma equipa:**
+Uma equipa:
 
 ```json
 { "id": 1, "nome": "Real Madrid", "pais": "Espanha", "titulos": 15, "posicao": 1 }
 ```
 
-- **GET /api/equipas**: devolve a lista de equipas. Status 200.
-- **POST /api/equipas**: recebe `nome`, `pais`, `titulos` e `posicao`. Se estiver bem, guarda no `equipas.json` e devolve a equipa criada (com `id`). Status 201. Se faltar o nome ou o país, ou se os títulos forem inválidos, devolve `{ "error": "mensagem" }`. Status 400.
-- **DELETE /api/equipas/:id**: apaga a equipa com esse id. Status 204 (sem body). Se não existir, devolve `{ "error": "Equipa não encontrada." }`. Status 404.
+| Rota | Recebe | Responde |
+|---|---|---|
+| `GET /api/equipas` | nada | `200` e a lista de equipas |
+| `GET /api/equipas/estatisticas` | nada | `200` e as estatísticas |
+| `POST /api/equipas` | `nome`, `pais`, `titulos`, `posicao` | `201` e a equipa criada, ou `400` e `{ "error": "..." }` se faltar o nome ou o país, ou se os títulos forem inválidos |
+| `DELETE /api/equipas/:id` | o `id` no endereço | `204` sem body, ou `404` e `{ "error": "Equipa não encontrada." }` |
+
+Exemplo das estatísticas:
+
+```json
+{
+  "total": 5,
+  "porPais": { "Espanha": 2, "Itália": 1, "Alemanha": 1, "Inglaterra": 1 },
+  "mediaTitulos": 7.8
+}
+```
 
 ## 4. Revisão do colega
 
-**Evaldo sobre a feature da Yami** (4 a 6 linhas: como funciona, uma coisa bem feita, uma coisa que mudava):
+**Evaldo sobre a feature da Yami:**
 
-[escreve com as tuas palavras]
+[4 a 6 linhas: como funciona, uma coisa bem feita, uma coisa que mudava]
 
-**Yami sobre a feature do Evaldo** (4 a 6 linhas):
+**Yami sobre a feature do Evaldo:**
 
-[a Yami escreve e faz o commit]
+[4 a 6 linhas: como funciona, uma coisa bem feita, uma coisa que mudava]
 
 ## 5. Registo da semana
 
-- 26/11: Yami criou o README, o `.gitignore`, o `equipas.json` e o server com `GET /api/equipas`. Evaldo organizou as pastas e fez o merge. [o que bloqueou e como resolveram]
-- 27/11: Evaldo acrescentou a pesquisa, a interface e o filtro por país. Yami acrescentou o POST e o DELETE. [o que bloqueou e como resolveram]
-- [dias seguintes: quem fez o quê]
+| Dia | Quem fez o quê | O que bloqueou e como resolvemos |
+|---|---|---|
+| 26/11 | Yami: README, `.gitignore`, dependências, `equipas.json` e `GET`. Evaldo: criou o client e fez o merge. | Os ficheiros do server estavam na pasta principal. Foram movidos para `backend`. |
+| 27/11 | Evaldo: primeira versão da pesquisa, do filtro por país e da interface. Yami: `POST`, formulário, `DELETE`, pesquisa e filtro. | Havia uma pasta a mais, que foi eliminada. Fizemos duas versões do `App.jsx` e no merge ficou a da Yami. |
+| 03/12 | Evaldo: README, estados de erro, estatísticas, ordenação, cores e validação dos títulos. | As estatísticas não carregavam com o server desligado. O nome `Index.css` não batia certo com o import e foi mudado para `index.css`. |
