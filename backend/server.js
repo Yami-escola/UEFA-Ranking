@@ -45,7 +45,7 @@ app.get('/api/equipas/estatisticas', (req, res) => {
 app.post('/api/equipas', (req, res) => {
   const { nome, pais, titulos, posicao } = req.body;
 
-  if (!nome || !pais || titulos === undefined || titulos < 0) {
+  if (!nome || !pais || titulos === undefined || !(Number(titulos) >= 0)) {
     return res.status(400).json({ error: 'Nome e país são obrigatórios, e os títulos têm de ser >= 0.' });
   }
 
