@@ -24,6 +24,23 @@ app.get('/api/equipas', (req, res) => {
   res.status(200).json(readData());
 });
 
+// FEATURE C: estatísticas
+app.get('/api/equipas/estatisticas', (req, res) => {
+  const equipas = readData();
+  const total = equipas.length;
+  const porPais = {};
+  let somaTitulos = 0;
+
+  for (const e of equipas) {
+    porPais[e.pais] = (porPais[e.pais] || 0) + 1;
+    somaTitulos += e.titulos;
+  }
+
+  const mediaTitulos = total === 0 ? 0 : somaTitulos / total;
+
+  res.status(200).json({ total, porPais, mediaTitulos });
+});
+
 // FEATURE A: POST
 app.post('/api/equipas', (req, res) => {
   const { nome, pais, titulos, posicao } = req.body;

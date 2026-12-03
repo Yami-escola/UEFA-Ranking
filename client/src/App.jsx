@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import Item from './Item';
 import Formulario from './Formulario';
+import Estatisticas from './Estatisticas'; 
+import './index.css';
 
 function App() {
   const [equipas, setEquipas] = useState([]);
@@ -8,6 +10,7 @@ function App() {
   const [filtroPais, setFiltroPais] = useState('Todos');
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState('');
+  const [ordenar, setOrdenar] = useState(false); // Feature C
 
   useEffect(() => {
     fetch('http://localhost:3000/api/equipas')
@@ -47,12 +50,16 @@ function App() {
     return matchNome && matchPais;
   });
 
+  // Feature C: ordenar por títulos (do maior para o menor)
+  const visiveis = ordenar
+    ? [...filtradas].sort((a, b) => b.titulos - a.titulos)
+    : filtradas;
+
   return (
     <div style={{ maxWidth: '600px', margin: 'auto' }}>
       <h1>UEFA Ranking</h1>
 
-      <Formulario onAdd={handleAdd} />
-
+      
       <h3>Explorar</h3>
       <input
         type="text"
@@ -68,13 +75,24 @@ function App() {
         <option value="Inglaterra">Inglaterra</option>
       </select>
 
+      {/* Feature C: botão de ordenar */}
+      <button onClick={() => setOrdenar(!ordenar)}>
+        {ordenar ? 'Ordem original' : 'Ordenar por títulos'}
+      </button>
+
       <p>A mostrar {filtradas.length} de {equipas.length}</p>
       {loading && <p>A carregar...</p>}
       {erro && <p style={{ color: 'red' }}>{erro}</p>}
 
-      {filtradas.map((equipa) => (
+      {visiveis.map((equipa) => (
         <Item key={equipa.id} equipa={equipa} onDelete={handleDelete} />
       ))}
+
+      <Formulario onAdd={handleAdd} />
+
+      {/* Feature C: estatísticas */}
+      <Estatisticas equipas={equipas} />
+
     </div>
   );
 }
