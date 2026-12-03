@@ -70,11 +70,11 @@ Exemplo das estatísticas:
 
 **Evaldo sobre a feature da Yami:**
 
-[4 a 6 linhas: como funciona, uma coisa bem feita, uma coisa que mudava]
+A Yami ajudou bastante no desenvolvimento do projeto. Gostei da forma como organizou o código e de como as funcionalidades ficaram integradas. O trabalho ficou bem organizado e a aplicação é fácil de utilizar. Como melhoria, podíamos ter acrescentado mais algumas opções à aplicação.
 
 **Yami sobre a feature do Evaldo:**
 
-[4 a 6 linhas: como funciona, uma coisa bem feita, uma coisa que mudava]
+O Evaldo participou no desenvolvimento das funcionalidades e ajudou a resolver vários problemas que apareceram durante o projeto. Gostei da organização do código e da comunicação entre o frontend e o backend. Como melhoria, podia estilizar um puco mais
 
 ## 5. Registo da semana
 
